@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Building an AI Outreach Assistant That Knows When to Ask a Human</title>
+    <meta name="description" content="How I built an AI tool that writes personalized emails from CRM history, sends the low-risk ones and holds the risky ones for a person." />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      .article-content figcaption,
+      .article-content .code-block { margin-bottom: 1.6rem; }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand"><a href="../index.html">Teddy Caulton</a></div>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="../index.html">Home</a>
+          <a href="../index.html#blog">Blog</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="article-shell">
+      <div class="container article-header">
+        <h1>Building an AI Outreach Assistant That Knows When to Ask a Human</h1>
+        <p class="subtitle">Developed by Teddy Caulton</p>
+      </div>
+
+      <article class="container article-content">
+        <p class="lead">
+          I recently built an AI Outreach Assistant for a financial services company. It writes a personal email to each contact in their CRM, sends the low-risk ones on its own and holds anything risky until a person approves it. The company stays anonymous here, and every name and email in the screenshots is made up.
+        </p>
+
+        <h2>The Problem</h2>
+
+        <p>
+          Most sales teams have a CRM full of people they already know: past clients, old partners, someone who had a good call with the team in June and never heard back. These are warm relationships, and the history needed to restart them is sitting right there in the CRM.
+        </p>
+
+        <p>
+          Using that history takes time, though. To write one good email, someone has to open the contact, read the old notes, look up past deals and then find a natural way to bring them up. That's manageable for ten contacts and unrealistic for a thousand. The usual fallback is a marketing blast, where everyone gets the same message with their first name dropped in at the top, and people can tell.
+        </p>
+
+        <p>
+          The goal was to get the reach of a marketing campaign with emails that read like someone had looked up the contact first.
+        </p>
+
+        <h2>What It Does</h2>
+
+        <p>Every morning, before anyone is at their desk, the assistant:</p>
+
+        <ol>
+          <li>Pulls new contacts from the CRM lists the team has chosen.</li>
+          <li>Skips anyone who has unsubscribed or whose address has bounced.</li>
+          <li>Gathers each contact's past deals, emails, calls, meetings and notes.</li>
+          <li>Drafts a short email based on that history.</li>
+          <li>Checks the draft for anything a person should look at.</li>
+        </ol>
+
+        <p>
+          Low-risk drafts go out automatically. Flagged drafts wait in a review queue, where a reviewer can edit and approve them or reject them with a comment. Rejected drafts are rewritten overnight using that comment, and the new version always goes back to a person.
+        </p>
+
+        <img src="../images/outreach_review_queue.png" alt="Review queue with a list of contacts on the left and an editable, personalized email draft on the right" />
+        <figcaption>The review queue, with a draft that draws on a past conversation and project</figcaption>
+
+        <p>
+          Thirty days after an email goes out, the assistant drafts a follow-up for contacts who are still on an active list. It's given the last email that was sent, so it can pick up where that one left off instead of introducing the company all over again.
+        </p>
+
+        <h2>The Approval Layer</h2>
+
+        <p>
+          This is the part I'd want to know about if I were putting AI in front of my own customers. In financial services, one careless sentence can be a real problem. An email that hints at a rate, or promises an approval by Friday, may commit the company to something nobody agreed to.
+        </p>
+
+        <p>So the sales team gave us a list of topics that should never go out without a person's approval, including:</p>
+
+        <ul>
+          <li>Rates, fees, percentages or anything that reads like a quote</li>
+          <li>Credit</li>
+          <li>Promises about turnaround time</li>
+          <li>Products the company doesn't offer</li>
+        </ul>
+
+        <p>
+          Those topics are covered twice. The AI is told to avoid them when it writes, and then every finished draft is checked by a separate set of rules. If a draft trips a rule, automatic sending can't touch it. It stays in the queue, with the reason shown above the text, until a person approves it.
+        </p>
+
+        <img src="../images/outreach_flagged_draft.png" alt="A flagged draft with a banner reading: Needs review, mentions rates or a quote, mentions turnaround" />
+        <figcaption>A draft held for review because it mentions rates and promises a turnaround time</figcaption>
+
+        <p>
+          What the draft says isn't the only trigger. Drafts rewritten after a rejection are held, and so are follow-ups, since the contact may have replied in the meantime and a reply deserves a person.
+        </p>
+
+        <p>
+          The checker itself isn't AI. I considered having a second model judge the first one's work, but plain text rules were a better fit. They cost nothing to run and give the same answer every time. They also give a reason anyone can understand: "mentions rates or a quote" is easy to act on and easy to audit. Here's a simplified version:
+        </p>
+
+        <div class="code-block"><code>RISK_PATTERNS = {
+    "rates or a quote": r"\brates?\b|\bquot(e|es|ed|ing)\b|\d\s*%",
+    "credit": r"\bcredit\b",
+    "turnaround": r"\b\d+[- ]?(hour|hr)s?\b|same[- ]day|overnight",
+}
+
+def risk_flags(draft):
+    return [name for name, pattern in RISK_PATTERNS.items()
+            if re.search(pattern, draft, re.IGNORECASE)]</code></div>
+
+        <p>
+          Automatic sending also has limits of its own. It runs on weekday mornings, stops at a daily cap and can be switched off for any list with one checkbox. A draft that was never checked counts as risky, not clean.
+        </p>
+
+        <img src="../images/outreach_manage_lists.png" alt="List management screen with active and auto-send checkboxes for each CRM list" />
+        <figcaption>The team manages its own lists and automatic sending, with no developer involved</figcaption>
+
+        <h2>How It's Built</h2>
+
+        <div style="overflow-x: auto; margin: 1.2rem 0 0;" tabindex="0" role="region" aria-label="Architecture diagram">
+          <svg viewBox="0 0 760 590" style="display: block; width: 100%; min-width: 620px;" role="img" aria-label="The CRM feeds a drafting pipeline that calls a language model. Each draft goes through a risk check. Clean drafts are sent automatically. Flagged drafts go to a review queue, where a person approves them for sending or rejects them back to the pipeline with feedback. Snowflake stores drafts, statuses, flags and send history." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" text-anchor="middle">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" fill="#7cc8ff" />
+              </marker>
+            </defs>
+            <g fill="#151d2b" stroke="#4ea8ff" stroke-opacity="0.6">
+              <rect x="20" y="20" width="200" height="70" rx="12" />
+              <rect x="280" y="20" width="200" height="70" rx="12" />
+              <rect x="540" y="20" width="200" height="70" rx="12" />
+              <rect x="280" y="150" width="200" height="70" rx="12" />
+              <rect x="80" y="290" width="220" height="70" rx="12" />
+              <rect x="460" y="290" width="220" height="70" rx="12" stroke="#d9ff7a" />
+              <rect x="280" y="420" width="200" height="70" rx="12" />
+              <rect x="20" y="525" width="720" height="48" rx="12" />
+            </g>
+            <g fill="none" stroke="#7cc8ff" stroke-width="1.6" marker-end="url(#arrow)">
+              <path d="M220 55H278" />
+              <path d="M482 55H538" marker-start="url(#arrow)" />
+              <path d="M380 90V148" />
+              <path d="M280 185H190V288" />
+              <path d="M480 185H570V288" />
+              <path d="M190 360V455H278" />
+              <path d="M570 360V455H482" />
+              <path d="M680 325H715V120H430V92" stroke-dasharray="5 4" />
+            </g>
+            <g fill="#eaf2ff" font-size="16" font-weight="600">
+              <text x="120" y="50">CRM</text>
+              <text x="380" y="50">Drafting pipeline</text>
+              <text x="640" y="50">Language model</text>
+              <text x="380" y="180">Risk check</text>
+              <text x="190" y="320">Automatic send</text>
+              <text x="570" y="320">Human review</text>
+              <text x="380" y="450">Email sent</text>
+              <text x="380" y="555">Snowflake: drafts, statuses, flags and send history</text>
+            </g>
+            <g fill="#b7c1cf" font-size="13">
+              <text x="120" y="72">HubSpot</text>
+              <text x="380" y="72">Azure Functions, Python</text>
+              <text x="640" y="72">Azure AI Foundry</text>
+              <text x="380" y="202">Plain rules, no AI</text>
+              <text x="190" y="342">Weekdays, daily cap</text>
+              <text x="570" y="342">React and FastAPI</text>
+              <text x="380" y="472">Through the CRM</text>
+              <text x="236" y="176">Clean</text>
+              <text x="525" y="176">Flagged</text>
+              <text x="527" y="446">Approved</text>
+              <text x="590" y="113">Rejected, with feedback</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>How a contact becomes an email</figcaption>
+
+        <p>The stack is deliberately ordinary, and each piece has one clear job:</p>
+
+        <ul>
+          <li><strong>HubSpot</strong> supplies the contacts and their history, and sends the emails. Unsubscribes and bounces stay where the team already manages them.</li>
+          <li><strong>Azure Functions</strong> runs the scheduled jobs: drafting, follow-ups, rewrites, automatic sending and delivery checks.</li>
+          <li><strong>Azure AI Foundry</strong> hosts the language model that writes the drafts.</li>
+          <li><strong>Snowflake</strong> stores every draft, its status and flags, and a log of every email sent.</li>
+          <li><strong>FastAPI and React</strong> power the review screen, and staff sign in with their existing Microsoft accounts through Entra ID.</li>
+        </ul>
+
+        <h2>Making It Reliable</h2>
+
+        <p>
+          Getting a model to write a decent email takes an afternoon. Most of the engineering went into everything around it.
+        </p>
+
+        <h3>Keeping the AI to the facts</h3>
+
+        <p>
+          The model may only use details it was given. If there's no past deal on file, the prompt says so and tells it not to mention one. CRM records are also full of internal IDs and sync dates, so a first AI pass picks out the fields worth mentioning before the second one writes the email.
+        </p>
+
+        <p>
+          Prompts only get you so far, though. No matter how firmly I told the model to stop using em dashes, they kept showing up, so a line of code now strips them out. If something has to be true every time, I put it in code.
+        </p>
+
+        <h3>Guarding against duplicate emails</h3>
+
+        <p>
+          Before sending, the system claims the contact in the database, so two reviewers, or a reviewer and the automatic job, can't both send the same draft. Timeouts are harder. If HubSpot doesn't answer, the email may or may not have gone out. The system doesn't blindly retry. It marks the email as unconfirmed and asks a person to check.
+        </p>
+
+        <h3>Recovering from failures</h3>
+
+        <p>
+          Drafts are saved in batches, so a crash loses the current batch at most and the next run fills in the gaps. A nightly job picks up approved emails that were interrupted before they finished sending.
+        </p>
+
+        <h3>Checking what was delivered</h3>
+
+        <p>
+          When an email service accepts a message, that doesn't mean it was delivered. Another nightly job asks HubSpot what happened to each email and records the answer. That check showed that some emails were being dropped because the contact had unsubscribed or bounced, which is why the assistant now skips those contacts before spending any AI time on them.
+        </p>
+
+        <h2>What It Means for the Business</h2>
+
+        <p>The tool is still new, so I'm not going to quote a revenue number. What has changed is how the team can work:</p>
+
+        <ul>
+          <li><strong>Capacity.</strong> The research and first draft are done before the day starts. Reaching a thousand contacts no longer means writing a thousand emails or settling for one generic blast.</li>
+          <li><strong>Consistency.</strong> Outreach happens every weekday, even when the team is busy. Every draft follows the same guidelines, and follow-ups don't depend on someone remembering.</li>
+          <li><strong>Personalization.</strong> Emails draw on the contact's own history with the company. They read like a continued conversation, which a mail merge can't do.</li>
+          <li><strong>Control.</strong> People spend their time on the drafts that need judgment, and low-risk emails go out without waiting on anyone.</li>
+        </ul>
+
+        <h2>The Takeaway</h2>
+
+        <p>
+          I've <a href="winwithai.html">written before</a> that AI is at its best taking repetitive work off people's plates, and this project is a good example. The AI does the reading and the first draft. Simple rules decide what's safe to send, and people make the calls that need a person.
+        </p>
+
+        <p>
+          You don't have to choose between reviewing everything by hand and trusting AI completely. Decide what counts as risky, write it down as rules and let the rest move quickly.
+        </p>
+
+        <p>
+          If your team has a CRM full of relationships nobody has time to keep up with, or another process that could work this way, <a href="mailto:teddycaulton@live.com">send me an email</a>. I'd love to hear about it.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>
