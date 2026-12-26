@@ -3,9 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Teddy Caulton</title>
-    <meta name="description" content="Personal website for Teddy Caulton featuring data and AI projects, blogs, and downloadable resources." />
-    <link rel="icon" type="image/x-icon" href="images/IMG_1105.jpg" />
+    <title>Teddy Consulting LLC | Data platforms and AI software</title>
+    <meta name="description" content="Teddy Caulton is an independent data architect who builds Snowflake platforms, data pipelines and AI-enabled software." />
+    <link rel="icon" type="image/jpeg" href="images/IMG_1105.jpg" />
+    <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -13,136 +14,183 @@
       <div class="container header-inner">
         <div class="brand"><a href="index.html">Teddy Consulting LLC</a></div>
         <nav class="site-nav" aria-label="Main navigation">
-          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#results">Results</a>
           <a href="#blog">Blog</a>
           <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
         </nav>
       </div>
     </header>
 
     <main>
-      <section class="hero">
-        <div class="container hero-grid">
-          <div>
-            <h1>Teddy Consulting LLC</h1>
-            <p class="lede">
-              Welcome to teddycaulton.xyz, this is a place where I post my personal work and blogs along with anything else that interests me. I'm a highly technical data leader experienced in moving organizations to elegant fullstack data solutions. I've moved organizations of various sizes and industries to data platforms that enable them to easily serve analytics and AI-ready data to consumers. I build systems with accessibility and scalability in mind so that expansion and change are seamless with the fast moving data landscape.
-            </p>
+      <section id="about" class="hero">
+        <div class="container hero-copy">
+          <h1>I build data platforms and the AI software that runs on them.</h1>
+          <p class="lede">
+            I'm Teddy Caulton, an independent data architect. I move companies onto Snowflake, build the pipelines behind their reporting, and create custom AI tools on top of that data.
+          </p>
+          <div class="actions">
+            <a class="button" href="mailto:teddycaulton@live.com">Email me</a>
+            <a href="website_resume.pdf">Read my resume</a>
           </div>
-          <figure class="profile-figure">
-            <img src="images/Main_Picture1.jpg" alt="Teddy Caulton in ski patrol gear" />
-            <figcaption>Ski Patrol</figcaption>
-          </figure>
         </div>
-
-        <div class="container">
-          <h2 class="services-title">What I Offer</h2>
-          <div class="services-grid">
-            <div class="service-card">
-              <h3>Snowflake Data Migrations</h3>
-              <p>
-                End-to-end migrations to Snowflake, covering platform architecture, engineering execution, and AI-readiness preparation — so your data foundation is built to scale and positioned to support advanced analytics and AI workloads.
-              </p>
-            </div>
-            <div class="service-card">
-              <h3>AI-Enabled Software</h3>
-              <p>
-                Designing and building custom software with AI at its core, from internal tools and workflow automation to assistants grounded in your own data, with human review and safeguards built in where they matter.
-              </p>
-            </div>
-            <div class="service-card">
-              <h3>Data Engineering &amp; Visualization</h3>
-              <p>
-                General data engineering and visualization services spanning pipeline design, data modeling, and dashboarding — turning raw data into reliable, decision-ready insight.
-              </p>
-            </div>
-          </div>
+        <div class="map">
+          <picture>
+            <source media="(max-width: 700px)" srcset="images/trail-map-small.svg" />
+            <img src="images/trail-map.svg" alt="" />
+          </picture>
+          <nav aria-label="Services on the trail map">
+            <a class="sign green" href="#service-snowflake"><span>Snowflake Data Migrations</span></a>
+            <a class="sign blue" href="#service-ai"><span>AI-Enabled Software</span></a>
+            <a class="sign black" href="#service-data"><span>Data Engineering &amp; Visualization</span></a>
+          </nav>
         </div>
       </section>
 
-      <section id="about" class="section">
-        <div class="container panel">
-          <h2 class="section-title">Quick Links</h2>
-          <ul class="link-list">
-            <li><a href="website_resume.pdf">📄 Resume</a></li>
-            <li><a href="mailto:teddycaulton@live.com">✉️ Email Me</a></li>
-            <li><a href="https://www.linkedin.com/in/teddycaulton/" target="_blank" rel="noopener noreferrer">👤 LinkedIn</a></li>
-            <li><a href="https://github.com/teddycaulton" target="_blank" rel="noopener noreferrer">💻 GitHub</a></li>
+      <section id="services" class="container lodge">
+        <picture>
+          <source media="(max-width: 700px)" srcset="images/lodge-roof-small.svg" />
+          <img src="images/lodge-roof.svg" alt="" />
+        </picture>
+        <div class="lodge-wall">
+          <h2 class="section-title">What I offer</h2>
+          <ul class="columns services">
+            <li id="service-snowflake" class="green">
+              <h3>Snowflake Data Migrations</h3>
+              <p>End-to-end moves to Snowflake, from platform architecture through engineering and cutover, so your data is ready for analytics and AI work.</p>
+              <p class="more"><a href="https://web.archive.org/web/20240311220057/https://hakkoda.io/resources/how-hakkodas-snowflake2snowflake-migration-solution-improves-cost-tracking-and-data-security/" target="_blank" rel="noopener noreferrer">Read about a Snowflake migration</a></p>
+            </li>
+            <li id="service-ai" class="blue">
+              <h3>AI-Enabled Software</h3>
+              <p>Custom software with AI at its core: internal tools, workflow automation and assistants grounded in your own data, with human review where it matters.</p>
+              <p class="more"><a href="blogs/winwithai.html">Read my advice on working with AI</a></p>
+            </li>
+            <li id="service-data" class="black">
+              <h3>Data Engineering &amp; Visualization</h3>
+              <p>Pipeline design, data modeling and dashboards that turn raw data into numbers your team can rely on.</p>
+              <p class="more"><a href="https://www.teamsparq.com/case-studies/modernizing-business-intelligence-infrastructure-with-azure-and-ai-driven-solutions/" target="_blank" rel="noopener noreferrer">Read a business intelligence case study</a></p>
+            </li>
           </ul>
         </div>
       </section>
 
+      <section id="results" class="results">
+        <div class="container section-body">
+          <h2 class="section-title">Results</h2>
+          <div>
+            <div class="runtime">
+              <h3>A telemetry pipeline that took a full day now takes 45 minutes, and costs 93% less to run.</h3>
+              <dl class="bars">
+                <dt>Before</dt>
+                <dd class="before">24 hours</dd>
+                <dt>After</dt>
+                <dd class="after">45 min</dd>
+              </dl>
+            </div>
+            <ul class="savings">
+              <li>
+                <strong>$2.5M saved</strong>
+                <p>Used AI for code development and testing to finish a migration in a third of the time.</p>
+              </li>
+              <li>
+                <strong>$165K a year</strong>
+                <p>Cut from yearly spend by moving a legacy SQL Server system to Snowflake.</p>
+              </li>
+              <li>
+                <strong>$160K a year</strong>
+                <p>Cut from Salesforce costs with a customer-facing loan portal.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section id="blog" class="section">
-        <div class="container panel">
-          <h2 class="section-title">Blogs</h2>
+        <div class="container section-body">
+          <h2 class="section-title">Blog</h2>
           <ul class="post-list">
             <li>
-              <a href="https://www.teamsparq.com/case-studies/modernizing-business-intelligence-infrastructure-with-azure-and-ai-driven-solutions/" target="_blank" rel="noopener noreferrer">📄 Modernizing Business Intelligence Infrastructure with Azure and AI-Driven Solutions</a>
-              <time datetime="2025-02-19">02/19/2025</time>
+              <a href="https://www.teamsparq.com/case-studies/modernizing-business-intelligence-infrastructure-with-azure-and-ai-driven-solutions/" target="_blank" rel="noopener noreferrer">Modernizing Business Intelligence Infrastructure with Azure and AI-Driven Solutions</a>
+              <time datetime="2025-02-19">Feb 2025</time>
             </li>
             <li>
-              <a href="blogs/winwithai.html">📄 How to Win With AI: Practical Advice for Engineers</a>
-              <time datetime="2025-01-22">01/22/2025</time>
+              <a href="blogs/winwithai.html">How to Win With AI: Practical Advice for Engineers</a>
+              <time datetime="2025-01-22">Jan 2025</time>
             </li>
             <li>
-              <a href="blogs/nativeapps.html">📄 Converting Streamlit into a Snowflake Native App</a>
-              <time datetime="2024-09-18">09/18/2024</time>
+              <a href="blogs/nativeapps.html">Converting Streamlit into a Snowflake Native App</a>
+              <time datetime="2024-09-18">Sep 2024</time>
             </li>
             <li>
-              <a href="blogs/snowmonitor.html">📄 Snowmonitor: A New Approach to Alert Management</a>
-              <time datetime="2024-07-18">07/18/2024</time>
+              <a href="blogs/snowmonitor.html">Snowmonitor: A New Approach to Alert Management</a>
+              <time datetime="2024-07-18">Jul 2024</time>
             </li>
             <li>
-              <a href="https://web.archive.org/web/20240311220057/https://hakkoda.io/resources/how-hakkodas-snowflake2snowflake-migration-solution-improves-cost-tracking-and-data-security/" target="_blank" rel="noopener noreferrer">📄 Snowflake Migration Improves Cost Tracking and Data Security</a>
-              <time datetime="2024-03-11">03/11/2024</time>
+              <a href="https://web.archive.org/web/20240311220057/https://hakkoda.io/resources/how-hakkodas-snowflake2snowflake-migration-solution-improves-cost-tracking-and-data-security/" target="_blank" rel="noopener noreferrer">Snowflake Migration Improves Cost Tracking and Data Security</a>
+              <time datetime="2024-03-11">Mar 2024</time>
             </li>
             <li>
-              <a href="https://web.archive.org/web/20240311215918/https://hakkoda.io/resources/using-predictive-models-to-combat-the-nursing-attrition-crisis/" target="_blank" rel="noopener noreferrer">📄 Using Predictive Models to Combat the Nursing Attrition Crisis</a>
-              <time datetime="2023-12-05">12/05/2023</time>
+              <a href="https://web.archive.org/web/20240311215918/https://hakkoda.io/resources/using-predictive-models-to-combat-the-nursing-attrition-crisis/" target="_blank" rel="noopener noreferrer">Using Predictive Models to Combat the Nursing Attrition Crisis</a>
+              <time datetime="2023-12-05">Dec 2023</time>
             </li>
             <li>
-              <a href="https://web.archive.org/web/20240311220338/https://hakkoda.io/resources/data-science-models/" target="_blank" rel="noopener noreferrer">📄 How to Turn Data Science Models into Insights with Snowpark</a>
-              <time datetime="2023-09-06">09/06/2023</time>
+              <a href="https://web.archive.org/web/20240311220338/https://hakkoda.io/resources/data-science-models/" target="_blank" rel="noopener noreferrer">How to Turn Data Science Models into Insights with Snowpark</a>
+              <time datetime="2023-09-06">Sep 2023</time>
             </li>
             <li>
-              <a href="https://web.archive.org/web/20240311220542/https://hakkoda.io/resources/claims-data/" target="_blank" rel="noopener noreferrer">📄 Using Claims Data to Prevent Heart Attacks with Snowpark</a>
-              <time datetime="2023-05-03">05/03/2023</time>
+              <a href="https://web.archive.org/web/20240311220542/https://hakkoda.io/resources/claims-data/" target="_blank" rel="noopener noreferrer">Using Claims Data to Prevent Heart Attacks with Snowpark</a>
+              <time datetime="2023-05-03">May 2023</time>
             </li>
           </ul>
         </div>
       </section>
 
       <section id="projects" class="section">
-        <div class="container panel">
-          <h2 class="section-title">My Projects</h2>
-          <ul class="project-list">
+        <div class="container section-body">
+          <h2 class="section-title">Open-source projects</h2>
+          <ul class="columns">
             <li>
-              <a href="https://github.com/teddycaulton/Snowpark-Utilities" target="_blank" rel="noopener noreferrer">🏂 Snowpark Utilities Python Package</a>
-              <a href="https://pypi.org/project/snowpark-utilities/" target="_blank" rel="noopener noreferrer">| PyPI</a>
+              <h3>Snowpark Utilities</h3>
+              <p>A Python package that takes the repetitive setup out of connecting to Snowflake and running SQL through Snowpark.</p>
+              <p class="more"><a href="https://github.com/teddycaulton/Snowpark-Utilities" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://pypi.org/project/snowpark-utilities/" target="_blank" rel="noopener noreferrer">PyPI</a></p>
             </li>
             <li>
-              <a href="https://github.com/teddycaulton/SQLServer-DBT-AI-Converter" target="_blank" rel="noopener noreferrer">📊 SQL Server -&gt; DBT AI Converter</a>
+              <h3>SnowMonitor</h3>
+              <p>An app for creating, running and monitoring Snowflake alerts across an account without writing the SQL by hand.</p>
+              <p class="more"><a href="https://github.com/teddycaulton/snowmonitor" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="blogs/snowmonitor.html">Showcase</a></p>
             </li>
             <li>
-              <a href="https://github.com/teddycaulton/snowmonitor" target="_blank" rel="noopener noreferrer">🔔 SnowMonitor Alert Management</a>
-              <a href="blogs/snowmonitor.html">| Showcase</a>
+              <h3>SQL Server to DBT AI Converter</h3>
+              <p>Converts SQL Server tables to DBT models in bulk with an LLM. I built it to move around 400 tables for a client.</p>
+              <p class="more"><a href="https://github.com/teddycaulton/SQLServer-DBT-AI-Converter" target="_blank" rel="noopener noreferrer">GitHub</a></p>
             </li>
           </ul>
         </div>
       </section>
 
+      <section id="contact" class="container contact">
+        <div>
+          <h2>Have a migration, a pipeline or an AI idea to talk through?</h2>
+          <div class="actions">
+            <a class="button" href="mailto:teddycaulton@live.com">Email me</a>
+            <a href="https://www.linkedin.com/in/teddycaulton/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/teddycaulton" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="website_resume.pdf">Resume</a>
+          </div>
+        </div>
+        <figure>
+          <img src="images/ski_patrol.jpg" width="1191" height="1500" loading="lazy" alt="Teddy Caulton on skis in a red and black ski patrol jacket, with snow-covered trees behind" />
+          <figcaption>Off the clock, I'm an alpine ski patroller.</figcaption>
+        </figure>
+      </section>
     </main>
 
     <footer>
       <div class="container footer-inner">
         <span>© Teddy Caulton</span>
-        <nav class="site-nav" aria-label="Footer navigation">
-          <a href="index.html">Home</a>
-          <a href="#blog">Blog</a>
-          <a href="website_resume.pdf">Resume</a>
-        </nav>
+        <a href="#about">Back to top</a>
       </div>
     </footer>
   </body>
 </html>
-

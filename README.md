@@ -5,7 +5,8 @@ This project is a lightweight static personal website built with plain HTML and 
 ## Structure
 
 - `index.html` — home page with intro, projects, blog links, photos, and downloads
-- `styles.css` — shared dark theme, layout, and responsive styling
+- `styles.css` — shared theme, layout, and responsive styling
+- `fonts/` — self-hosted Barlow typefaces
 - `website_resume.pdf` — downloadable resume
 - `images/` — site images and photography
 - `blogs/` — blog article pages kept at their current URLs for compatibility
