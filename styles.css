@@ -511,6 +511,20 @@ footer {
   font-size: 0.95rem;
 }
 
+.involved {
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--line);
+  margin-bottom: clamp(3.5rem, 8vw, 6rem);
+}
+
+.involved .section-title {
+  margin-bottom: 0.6rem;
+}
+
+.involved .columns {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
 /* Articles */
 
 .article-header,
