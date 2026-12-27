@@ -421,6 +421,21 @@ footer {
   background: var(--patrol);
 }
 
+/* --share is each saving divided by the largest one */
+.bars [style]::before {
+  width: calc(var(--track) * var(--share));
+  background: var(--green);
+}
+
+.runtime + .runtime {
+  margin-top: 1rem;
+}
+
+.runtime p {
+  max-width: 44em;
+  margin: 1.4rem 0 0;
+}
+
 .savings {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
