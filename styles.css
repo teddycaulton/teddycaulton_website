@@ -407,23 +407,20 @@ footer {
   background: var(--ink);
 }
 
-/* 45 minutes is 3.125% of 24 hours; --track leaves room for the label */
+/* --share is a bar's value divided by the largest in its chart; --track leaves room for the label */
 .bars dd {
-  --track: calc(100% - 6rem);
+  --track: calc(100% - 7rem);
 }
 
-.bars .before::before {
-  width: var(--track);
+.bars dd::before {
+  width: calc(var(--track) * var(--share, 1));
 }
 
 .bars .after::before {
-  width: calc(var(--track) * 0.03125);
   background: var(--patrol);
 }
 
-/* --share is each saving divided by the largest one */
-.bars [style]::before {
-  width: calc(var(--track) * var(--share));
+.bars .saved::before {
   background: var(--green);
 }
 
@@ -434,34 +431,6 @@ footer {
 .runtime p {
   max-width: 44em;
   margin: 1.4rem 0 0;
-}
-
-.savings {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  list-style: none;
-  margin: 1rem 0 0;
-  padding: 0;
-}
-
-.savings li {
-  padding: clamp(1.2rem, 2.4vw, 1.8rem);
-  border-radius: 6px;
-  background: var(--snow);
-}
-
-.savings strong {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-family: var(--display);
-  font-size: 2.3rem;
-  line-height: 1.1;
-}
-
-.savings p {
-  margin: 0;
-  line-height: 1.45;
 }
 
 /* Writing */
@@ -630,7 +599,6 @@ footer {
 
 @media (max-width: 860px) {
   .columns,
-  .savings,
   .contact {
     grid-template-columns: minmax(0, 1fr);
   }

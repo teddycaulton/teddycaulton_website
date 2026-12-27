@@ -89,40 +89,36 @@
           <h2 class="section-title">Results</h2>
           <div>
             <div class="runtime">
-              <h3>A telemetry pipeline that took a full day now takes 45 minutes, and costs 93% less to run.</h3>
-              <dl class="bars">
-                <dt>Before</dt>
-                <dd class="before">24 hours</dd>
-                <dt>After</dt>
-                <dd class="after">45 min</dd>
-              </dl>
-            </div>
-            <div class="runtime">
               <h3>A client now spends about $279K less a year on its software.</h3>
               <dl class="bars">
                 <dt>Salesforce</dt>
-                <dd style="--share: 1">$160K</dd>
+                <dd class="saved" style="--share: 1">$160K</dd>
                 <dt>Data pipelines</dt>
-                <dd style="--share: 0.62">$99K</dd>
+                <dd class="saved" style="--share: 0.62">$99K</dd>
                 <dt>Snowflake</dt>
-                <dd style="--share: 0.125">$20K</dd>
+                <dd class="saved" style="--share: 0.125">$20K</dd>
               </dl>
-              <p>A customer portal cut Salesforce costs. Moving pipelines from Matillion to Azure took a $100K yearly bill to about $720. Resizing warehouses and other tuning cut the Snowflake bill by about $20K.</p>
+              <p>A customer portal cut Salesforce costs. Moving pipelines from Matillion to Azure took a $100K yearly bill to about $720. Resizing warehouses and other tuning cut the Snowflake bill by about $20K. Automating account setup for repeat customers also saves about 20 hours a month.</p>
             </div>
-            <ul class="savings">
-              <li>
-                <strong>$2.5M saved</strong>
-                <p>Used AI for code development and testing to finish a migration in a third of the time.</p>
-              </li>
-              <li>
-                <strong>$165K a year</strong>
-                <p>Cut from yearly spend by moving a legacy SQL Server system to Snowflake.</p>
-              </li>
-              <li>
-                <strong>20 hours a month</strong>
-                <p>Saved by automating account setup for repeat customers, at about an hour each.</p>
-              </li>
-            </ul>
+            <div class="runtime">
+              <h3>Another client moved to Snowflake in 2 months instead of&nbsp;6.</h3>
+              <dl class="bars">
+                <dt>Migration</dt>
+                <dd class="saved">$2.5M saved</dd>
+                <dt>SQL Server</dt>
+                <dd class="saved" style="--share: 0.066">$165K saved a year</dd>
+              </dl>
+              <p>Using AI for code development and testing finished the migration in a third of the time. Moving off the legacy SQL Server system saves another $165K every year.</p>
+            </div>
+            <div class="runtime">
+              <h3>A telemetry pipeline that took a full day now takes 45 minutes, and costs 93% less to run.</h3>
+              <dl class="bars">
+                <dt>Before</dt>
+                <dd>24 hours</dd>
+                <dt>After</dt>
+                <dd class="after" style="--share: 0.03125">45 min</dd>
+              </dl>
+            </div>
           </div>
         </div>
       </section>
